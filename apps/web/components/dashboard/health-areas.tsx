@@ -41,7 +41,9 @@ function PriorityCard({
       )}
     >
       <span className="flex items-center gap-3.5 p-4 md:hidden">
-        <span className="w-13 shrink-0 font-heading text-36 leading-flat">{area.score}</span>
+        <span className="w-13 shrink-0 font-heading text-36 text-score leading-flat">
+          {area.score}
+        </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.75">
           <Eyebrow as="span" variant="card">
             {copy.rank(rank)}
@@ -61,7 +63,7 @@ function PriorityCard({
         </span>
         <span className="font-semibold text-18">{area.label}</span>
         <span className="flex items-baseline gap-1.5">
-          <span className="font-heading text-44 leading-flat">{area.score}</span>
+          <span className="font-heading text-44 text-score leading-flat">{area.score}</span>
           <span className="font-label text-12 text-text-muted">{copy.outOf}</span>
         </span>
         <span className="text-13">{status}</span>
@@ -88,7 +90,7 @@ function OtherCard({ area, lit }: { area: AreaSummary; lit: boolean }) {
     >
       <span className="flex items-baseline justify-between gap-3">
         <span className="font-semibold">{area.label}</span>
-        <span className="font-heading text-26 leading-flat">{area.score}</span>
+        <span className="font-heading text-26 text-score leading-flat">{area.score}</span>
       </span>
       <span className="flex items-center justify-between gap-2 text-12">
         <StatusPill variant="dot" status={area.status} />
