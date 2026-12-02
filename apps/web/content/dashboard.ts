@@ -54,6 +54,13 @@ export const home = {
     method: 'Read the full method',
     close: 'Close',
   },
+  biomarkers: {
+    title: 'Your biomarkers',
+    tested: 'biomarkers tested',
+    chartLabel: 'Results by status',
+    improved: (count: number, month: string) => `${count} improved since ${month}`,
+    viewAll: 'View all results',
+  },
   testing: {
     title: 'Your testing',
     tabsLabel: 'Your testing',
@@ -121,5 +128,4 @@ export const home = {
     up: 'Up',
     down: 'Down',
   },
-  imageLabel: 'Image',
 } as const;

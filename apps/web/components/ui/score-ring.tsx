@@ -50,7 +50,7 @@ export function ScoreRing({
           strokeLinecap="round"
           strokeDasharray={`${filled} ${circumference}`}
           transform="rotate(-90 74 74)"
-          className="stroke-accent"
+          className="stroke-(--score-ring,var(--color-accent))"
         />
       </svg>
       <p className="absolute inset-0 flex flex-col items-center justify-center">
