@@ -5,7 +5,6 @@ import { buttonClassName } from '../ui/button';
 import { Card } from '../ui/card';
 import { Chip } from '../ui/chip';
 import { Eyebrow } from '../ui/eyebrow';
-import { Placeholder } from '../ui/placeholder';
 import { PageLink, SoonLabel } from './page-link';
 
 const copy = home.focus;
@@ -18,14 +17,9 @@ export function WeeklyFocus({ focus }: { focus: HomeSummary['focus'] }) {
       as="section"
       variant="lit"
       aria-labelledby="focus-title"
-      className="flex flex-col overflow-hidden [--border-lit:var(--border-lit-top-left)] md:flex-row md:flex-wrap"
+      className="[--border-lit:var(--border-lit-top-left)]"
     >
-      <Placeholder
-        variant="media"
-        label={home.imageLabel}
-        className="h-35 w-full md:h-auto md:min-h-50 md:w-auto md:flex-1 md:basis-70"
-      />
-      <div className="flex flex-col gap-2 p-5 md:flex-2 md:basis-105 md:gap-2.5 md:px-8 md:py-7">
+      <div className="flex flex-col gap-2 p-5 md:gap-2.5 md:px-8 md:py-7">
         <Eyebrow variant="card">{copy.eyebrow(focus.categoryLabel)}</Eyebrow>
         <h2 id="focus-title" className="font-heading text-26 leading-display md:text-32">
           {focus.title}

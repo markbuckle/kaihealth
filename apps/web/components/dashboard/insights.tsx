@@ -3,7 +3,6 @@ import { dashboardPages, insightPage } from '../../content/dashboard-nav';
 import type { Insight } from '../../content/demo/insights';
 import { cn } from '../../lib/cn';
 import { cardClassName } from '../ui/card';
-import { Placeholder } from '../ui/placeholder';
 import { PageLink, SoonLabel, textLinkClassName } from './page-link';
 import { SectionHeading } from './section-heading';
 
@@ -39,20 +38,13 @@ export function Insights({ insights }: { insights: Insight[] }) {
                 to={page}
                 className={cardClassName(
                   'outlined',
-                  'flex h-full flex-col overflow-hidden text-text',
+                  'flex h-full flex-col gap-3 p-4 text-text md:p-5',
                 )}
               >
-                <Placeholder
-                  variant="media"
-                  label={home.imageLabel}
-                  className="h-24 w-full md:h-30"
-                />
-                <span className="flex flex-col gap-1 p-3.5 md:gap-1.5 md:p-4">
-                  <span className="font-semibold leading-snug">{insight.title}</span>
-                  <span className="flex items-center justify-between gap-2 font-label text-11 text-text-muted">
-                    {copy.meta(insight.minutes, insight.topic)}
-                    <SoonLabel to={page} />
-                  </span>
+                <span className="font-semibold leading-snug md:text-15">{insight.title}</span>
+                <span className="mt-auto flex items-center justify-between gap-2 font-label text-11 text-text-muted">
+                  {copy.meta(insight.minutes, insight.topic)}
+                  <SoonLabel to={page} />
                 </span>
               </PageLink>
             </li>

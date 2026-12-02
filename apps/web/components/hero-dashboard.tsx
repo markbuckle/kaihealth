@@ -3,19 +3,13 @@ import { hero } from '../content/landing';
 import { cn } from '../lib/cn';
 import { formatValue } from '../lib/health/results';
 import { statusLabels } from '../lib/health/status';
-import { type Status, statuses } from '../lib/health/types';
+import { statuses } from '../lib/health/types';
 import { BiomarkerCard } from './ui/biomarker-card';
 import { Card } from './ui/card';
 import { Chip } from './ui/chip';
 import { Eyebrow } from './ui/eyebrow';
 import { StatusPill } from './ui/status-pill';
-
-const dotTones: Record<Status, string> = {
-  optimal: 'bg-status-good',
-  'in-range': 'bg-status-neutral',
-  borderline: 'bg-status-warn',
-  'out-of-range': 'bg-status-flag',
-};
+import { statusFill } from './ui/status-tones';
 
 const copy = hero.dashboard;
 
@@ -95,7 +89,7 @@ function FullDashboard() {
             {statuses.map((status) => (
               <span
                 key={status}
-                className={cn('h-2 rounded-pill', dotTones[status])}
+                className={cn('h-2 rounded-pill', statusFill[status])}
                 style={{ flexGrow: showcaseCounts[status] }}
               />
             ))}
@@ -108,7 +102,7 @@ function FullDashboard() {
               >
                 <span
                   aria-hidden="true"
-                  className={cn('size-2.5 rounded-round', dotTones[status])}
+                  className={cn('size-2.5 rounded-round', statusFill[status])}
                 />
                 <span className="flex-1">{statusLabels[status]}</span>
                 <span className="font-label">{showcaseCounts[status]}</span>
