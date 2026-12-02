@@ -181,6 +181,10 @@
   --color-button-text: var(--color-neutral-0);
   --color-link: var(--color-teal-700);
   --color-accent: var(--color-teal-600);
+  /* the filled arc of a score ring: the accent unless the dashboard sets its own, repeated per theme so it follows that theme's accent */
+  --color-ring: var(--color-accent);
+  /* the big score numbers: the text colour unless the dashboard sets its own, repeated per theme like the ring */
+  --color-score: var(--color-text);
   /*
     Quiet text on the dashboard canvas, outside the cards: section leads and their links, and the
     "Soon" notes beside those links. The muted text colour unless the dashboard sets its own.
@@ -273,6 +277,8 @@
   --color-button-text: var(--color-neutral-900);
   --color-link: var(--color-sky-300);
   --color-accent: var(--color-sky-300);
+  --color-ring: var(--color-accent);
+  --color-score: var(--color-text);
 
   --color-status-good: var(--color-green-400);
   --color-status-neutral: var(--color-neutral-400);
@@ -419,6 +425,13 @@
   --color-accent: var(--color-trial-accent);
   --color-link: var(--color-trial-accent);
   /*
+    The score ring matches the grey the buttons show while they are disabled for the demo: the
+    button colour at half strength over the card, as their 50% opacity paints it.
+  */
+  --color-ring: color-mix(in srgb, var(--color-button) 50%, var(--color-card));
+  /* the big score numbers take the logo's brown, which is the accent here */
+  --color-score: var(--color-accent);
+  /*
     As in dark, a border lighter than the card, lit to white where the light catches it. The
     cards are nearly white, so a soft white glow outside the border carries the light onto the
     darker canvas instead.
@@ -479,6 +492,8 @@
   --color-button-text: var(--color-neutral-0);
   --color-link: var(--color-teal-700);
   --color-accent: var(--color-teal-600);
+  --color-ring: var(--color-accent);
+  --color-score: var(--color-text);
 
   --color-status-good: var(--color-green-500);
   --color-status-neutral: var(--color-neutral-450);
