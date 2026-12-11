@@ -9,7 +9,7 @@ import { demoBiomarkers, demoDraws } from '../content/demo/results';
 import { demoTesting } from '../content/demo/testing';
 import { type AreaId, areaLabel } from './health/areas';
 import { planCategoryLabel, type Recommendation } from './health/plan';
-import { resultSeries, resultsOn } from './health/results';
+import { improvedCount, resultSeries, resultsOn, statusCounts } from './health/results';
 import { type Contribution, scoreResults } from './health/scores';
 import type { Direction, Draw, Status } from './health/types';
 
@@ -61,6 +61,8 @@ export type HomeSummary = {
     // most positive first
     helping: ScoreFactor[];
   };
+  // the latest draw's results; improved compares each with the draw before
+  biomarkers: { total: number; counts: Record<Status, number>; improved: number };
   // where focus will help most first
   areas: AreaSummary[];
   focus: typeof demoWeeklyFocus & { categoryLabel: string; areaLabels: string[] };
@@ -87,7 +89,8 @@ export async function getHomeSummary(): Promise<HomeSummary> {
   const [previousDraw, latestDraw] = demoDraws.slice(-2);
   if (!latestDraw) throw new Error('The demo member has no draws.');
 
-  const current = scoreResults(resultsOn(series, latestDraw.drawn));
+  const latestResults = resultsOn(series, latestDraw.drawn);
+  const current = scoreResults(latestResults);
   const previous = previousDraw ? scoreResults(resultsOn(series, previousDraw.drawn)) : undefined;
   const previousArea = (id: AreaId) => previous?.areas.find((area) => area.area === id)?.score;
   const round = (score: number | undefined) =>
@@ -124,6 +127,11 @@ export async function getHomeSummary(): Promise<HomeSummary> {
       areaCount: current.areas.length,
       holdingBack: factors.filter((f) => f.points < 0).sort((a, b) => a.points - b.points),
       helping: factors.filter((f) => f.points > 0).sort((a, b) => b.points - a.points),
+    },
+    biomarkers: {
+      total: latestResults.length,
+      counts: statusCounts(latestResults),
+      improved: improvedCount(series),
     },
     areas,
     focus: {

@@ -1,6 +1,14 @@
 import { formatNumber } from './format';
 import { interpret } from './status';
-import type { Biomarker, Draw, Observation, Result, ResultSeries, Status } from './types';
+import {
+  type Biomarker,
+  type Draw,
+  type Observation,
+  type Result,
+  type ResultSeries,
+  type Status,
+  statuses,
+} from './types';
 
 const ucum = 'http://unitsofmeasure.org';
 
@@ -53,6 +61,16 @@ export function statusCounts(results: readonly Result[]): Record<Status, number>
   };
   for (const { observation } of results) counts[observation.interpretation.status] += 1;
   return counts;
+}
+
+// biomarkers whose latest status is better than at the test before, such as borderline to in range
+export function improvedCount(series: readonly ResultSeries[]): number {
+  return series.filter(({ observations }) => {
+    const [previous, latest] = observations.slice(-2);
+    if (!previous || !latest) return false;
+    const rank = (observation: Observation) => statuses.indexOf(observation.interpretation.status);
+    return rank(latest) < rank(previous);
+  }).length;
 }
 
 export function formatValue(biomarker: Biomarker, value: number): string {

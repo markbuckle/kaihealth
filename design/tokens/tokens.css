@@ -61,12 +61,14 @@
     status: the 500 steps are for light surfaces, the 400 steps for dark ones. They colour dots,
     zones and chart marks only. Status labels stay in the text colour, so these never carry text.
   */
-  --color-green-400: #4cc38a;
-  --color-green-500: #3daa85;
-  --color-amber-400: #f2b84b;
-  --color-amber-500: #e0a93b;
-  --color-red-400: #ff7a6b;
-  --color-red-500: #e5675f;
+  --color-green-300: #74b88a;
+  /* softened toward sage, ochre and terracotta so they sit in the warm palette */
+  --color-green-400: #82c29a;
+  --color-green-500: #6aa982;
+  --color-amber-400: #e0b872;
+  --color-amber-500: #cfa057;
+  --color-red-400: #e0937a;
+  --color-red-500: #c9765e;
 
   /* font families: the --font-geist style variables are set by next/font in apps/web/app/fonts.ts */
   --font-serif: var(--font-instrument-serif), Georgia, serif;
@@ -195,7 +197,7 @@
   --color-banner: var(--color-surface);
 
   /* optimal, in range, borderline and out of range */
-  --color-status-good: var(--color-green-500);
+  --color-status-good: var(--color-green-300);
   --color-status-neutral: var(--color-neutral-450);
   --color-status-warn: var(--color-amber-500);
   --color-status-flag: var(--color-red-500);
@@ -280,7 +282,7 @@
   --color-ring: var(--color-accent);
   --color-score: var(--color-text);
 
-  --color-status-good: var(--color-green-400);
+  --color-status-good: var(--color-green-300);
   --color-status-neutral: var(--color-neutral-400);
   --color-status-warn: var(--color-amber-400);
   --color-status-flag: var(--color-red-400);
@@ -424,23 +426,35 @@
   --color-banner: var(--color-sand-400);
   --color-accent: var(--color-trial-accent);
   --color-link: var(--color-trial-accent);
-  /*
-    The score ring matches the grey the buttons show while they are disabled for the demo: the
-    button colour at half strength over the card, as their 50% opacity paints it.
-  */
-  --color-ring: color-mix(in srgb, var(--color-button) 50%, var(--color-card));
+  /* the score ring is a lighter tint of the accent */
+  --color-ring: color-mix(in srgb, var(--color-trial-accent) 70%, var(--color-sand-200));
   /* the big score numbers take the logo's brown, which is the accent here */
   --color-score: var(--color-accent);
   /*
-    As in dark, a border lighter than the card, lit to white where the light catches it. The
-    cards are nearly white, so a soft white glow outside the border carries the light onto the
-    darker canvas instead.
+    The border is the card colour, so only the light shows on it: white where the light catches
+    it, which a lighter border would hide. A soft white glow outside the border carries the light
+    onto the darker canvas.
   */
-  --color-card-edge: var(--color-sand-100);
+  --color-card-edge: var(--color-sand-200);
   /* the lines inside the sidebar and cards: a pale tint of the accent */
   --color-border: color-mix(in srgb, var(--color-trial-accent) 35%, var(--color-sand-200));
   --card-halo: 0 0 6px color-mix(in srgb, var(--color-neutral-0) 35%, transparent);
   --lit-ink: var(--color-neutral-0);
+  /*
+    Light cards catch more light along the top: brighter than dark's centred spot, leaning left
+    and curling round the top left corner, fading out before the right one.
+  */
+  --border-lit:
+    radial-gradient(
+      ellipse 75% 70% at 22% 0%,
+      color-mix(in srgb, var(--lit-ink) 85%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 18% 35% at 0% 6%,
+      color-mix(in srgb, var(--lit-ink) 70%, transparent),
+      transparent
+    );
 
   /*
     The dark canvas layout turned to shade: where dark brightens the canvas, light darkens it,
@@ -495,7 +509,7 @@
   --color-ring: var(--color-accent);
   --color-score: var(--color-text);
 
-  --color-status-good: var(--color-green-500);
+  --color-status-good: var(--color-green-300);
   --color-status-neutral: var(--color-neutral-450);
   --color-status-warn: var(--color-amber-500);
   --color-status-flag: var(--color-red-500);

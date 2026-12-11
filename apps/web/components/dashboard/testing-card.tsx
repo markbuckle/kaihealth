@@ -29,12 +29,14 @@ export function TestingCard({
   nextDrawDue,
   resultsConsultBooked,
   clinician,
+  className,
 }: {
   // newest first
   draws: Draw[];
   nextDrawDue: string;
   resultsConsultBooked: boolean;
   clinician: string;
+  className?: string;
 }) {
   const upcoming = (
     <ul>
@@ -88,7 +90,7 @@ export function TestingCard({
       as="article"
       variant="lit"
       aria-labelledby="testing-title"
-      className="flex flex-col gap-3 p-5 md:gap-3.5 md:p-6"
+      className={cn('flex flex-col gap-3 p-5 md:gap-3.5 md:p-6', className)}
     >
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="testing-title" className="font-semibold md:text-16">

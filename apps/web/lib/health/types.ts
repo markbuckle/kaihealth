@@ -5,6 +5,7 @@ import type { AreaId } from './areas';
 
 export type Coding = { system: string; code: string; display: string };
 
+// best first: a status earlier in the list is a better result
 export const statuses = ['optimal', 'in-range', 'borderline', 'out-of-range'] as const;
 export type Status = (typeof statuses)[number];
 
