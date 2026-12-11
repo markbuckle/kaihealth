@@ -5,21 +5,25 @@ import { Eyebrow } from './ui/eyebrow';
 import { Ribbon } from './ui/ribbon';
 
 // The ribbon starts in the section above and runs down past this one, so it sits beside the
-// section rather than inside its clipping. Its canvas keeps the scene camera's 2:3 frame and
-// takes its size from its height. The part of the scene above the footer fills the top 11/15 of
-// that frame: from lg it spans from 6.5rem up into the section above (inside its bottom padding)
-// to 2.5rem down into the footer, so the frame is (100% + 9rem) * 15/11 tall.
+// section rather than inside its clipping. A window of its own clips it instead: from lg that
+// spans from 6.5rem up into the section above (inside its bottom padding) to 2.5rem down into
+// the footer. Without the window the ribbon reaches past the footer and lengthens the page.
 // The section above and the footer sit in front of the ribbon (both are z-20), so it seems to
 // slide out from under one and tuck in behind the other.
+// On small screens the window covers the space above the text instead.
+const ribbonWindow =
+  'pointer-events-none absolute inset-x-0 z-10 -top-14 h-74 overflow-hidden lg:-top-26 lg:-bottom-10 lg:h-auto';
+
+// The canvas keeps the scene camera's 2:3 frame and takes its size from its height. The part of
+// the scene above the footer fills the top 11/15 of that frame, so the frame is 15/11 of the
+// window's height. On small screens it fades out at the window's bottom edge.
 // From xl, where the text column sits far enough right, the ribbon is zoomed in 1.35x so more
 // of its detail shows. The canvas itself grows (so it stays sharp) and is shifted back by the
 // translate, which keeps the point 30% across and 10% down the frame fixed: the tip still
 // slides out from under the section above in the same place.
-// On small screens the ribbon fills the space above the text instead and fades out there.
-// The text sits above it all.
 // one-off: the offsets, fade stops and zoom were set by eye against the section paddings
 const ribbonFrame =
-  'absolute left-0 z-10 aspect-[2/3] -top-14 h-[calc(18.5rem*15/11)] lg:-top-26 lg:h-[calc((100%_+_9rem)*15/11)] xl:h-[calc((100%_+_9rem)*15/11*1.35)] xl:-translate-x-[7.8%] xl:-translate-y-[2.6%] [mask-image:linear-gradient(to_bottom,black_66.4%,transparent_73.3%)] lg:[mask-image:none]';
+  'aspect-[2/3] h-[calc(100%*15/11)] xl:h-[calc(100%*15/11*1.35)] xl:-translate-x-[7.8%] xl:-translate-y-[2.6%] [mask-image:linear-gradient(to_bottom,black_66.4%,transparent_73.3%)] lg:[mask-image:none]';
 
 export function FinalCta() {
   return (
@@ -51,7 +55,9 @@ export function FinalCta() {
           </div>
         </div>
       </section>
-      <Ribbon variant="cta" className={ribbonFrame} />
+      <div className={ribbonWindow}>
+        <Ribbon variant="cta" className={ribbonFrame} />
+      </div>
     </div>
   );
 }
