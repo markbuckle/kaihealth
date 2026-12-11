@@ -183,6 +183,10 @@
   --color-button-text: var(--color-neutral-0);
   --color-link: var(--color-teal-700);
   --color-accent: var(--color-teal-600);
+  /* the filled arc of a score ring: the accent unless the dashboard sets its own, repeated per theme so it follows that theme's accent */
+  --color-ring: var(--color-accent);
+  /* the big score numbers: the text colour unless the dashboard sets its own, repeated per theme like the ring */
+  --color-score: var(--color-text);
   /*
     Quiet text on the dashboard canvas, outside the cards: section leads and their links, and the
     "Soon" notes beside those links. The muted text colour unless the dashboard sets its own.
@@ -275,6 +279,8 @@
   --color-button-text: var(--color-neutral-900);
   --color-link: var(--color-sky-300);
   --color-accent: var(--color-sky-300);
+  --color-ring: var(--color-accent);
+  --color-score: var(--color-text);
 
   --color-status-good: var(--color-green-300);
   --color-status-neutral: var(--color-neutral-400);
@@ -420,8 +426,10 @@
   --color-banner: var(--color-sand-400);
   --color-accent: var(--color-trial-accent);
   --color-link: var(--color-trial-accent);
-  /* the score ring is a lighter tint of the accent; elsewhere it falls back to the accent */
-  --score-ring: color-mix(in srgb, var(--color-trial-accent) 70%, var(--color-sand-200));
+  /* the score ring is a lighter tint of the accent */
+  --color-ring: color-mix(in srgb, var(--color-trial-accent) 70%, var(--color-sand-200));
+  /* the big score numbers take the logo's brown, which is the accent here */
+  --color-score: var(--color-accent);
   /*
     The border is the card colour, so only the light shows on it: white where the light catches
     it, which a lighter border would hide. A soft white glow outside the border carries the light
@@ -498,6 +506,8 @@
   --color-button-text: var(--color-neutral-0);
   --color-link: var(--color-teal-700);
   --color-accent: var(--color-teal-600);
+  --color-ring: var(--color-accent);
+  --color-score: var(--color-text);
 
   --color-status-good: var(--color-green-300);
   --color-status-neutral: var(--color-neutral-450);
