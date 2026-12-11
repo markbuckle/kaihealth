@@ -47,7 +47,7 @@
   --color-sky-300: #8ccbea;
   /* trial: the light dashboard's accent, tried against the warm palette */
   --color-trial-accent: #74503d;
-  /* trial: the dark dashboard's logo and button colour, and a deeper one for its chart */
+  /* trial: the tan logo and button colour on dark, and a deeper one for the dark dashboard's chart */
   --color-trial-button-dark: #d4a283;
   --color-trial-accent-dark: #a5755a;
 
@@ -275,10 +275,10 @@
   --color-text: var(--color-neutral-0);
   --color-text-muted: var(--color-neutral-400);
   --color-border: var(--color-neutral-500);
-  --color-button: var(--color-sky-300);
+  --color-button: var(--color-trial-button-dark);
   --color-button-text: var(--color-neutral-900);
-  --color-link: var(--color-sky-300);
-  --color-accent: var(--color-sky-300);
+  --color-link: var(--color-trial-button-dark);
+  --color-accent: var(--color-trial-button-dark);
   --color-ring: var(--color-accent);
   --color-score: var(--color-text);
 
@@ -323,7 +323,7 @@
 /*
   The member dashboard's dark mode. data-style="app" sits on the dashboard root next to
   data-theme. The landing page's dark bands keep the roles above, while the dashboard
-  wireframe uses a raised surface, quieter borders and teal buttons.
+  wireframe uses a raised surface, quieter borders and a deeper accent.
 */
 [data-style="app"] {
   --font-heading: var(--font-grotesk);
@@ -406,8 +406,6 @@
 [data-style="app"][data-theme="dark"] {
   --color-surface: var(--color-neutral-750);
   --color-border: var(--color-neutral-700);
-  --color-button: var(--color-trial-button-dark);
-  --color-link: var(--color-trial-button-dark);
   --color-accent: var(--color-trial-accent-dark);
   /* a shadow does not show on dark, where the raised card colour does the job */
   --shadow-card: var(--shadow-none);

@@ -67,7 +67,7 @@ Colour: put `data-theme="dark"` on any element. Every role inside it switches to
 
 The landing page's sections alternate between `data-theme="canvas"`, the light dashboard's brown background, and `data-theme="sand"`, a paler step of its cards. Set them with `<Section variant="canvas">`. A card on a canvas band carries `data-theme="sand"` and `text-text`.
 
-The member dashboard sets `data-theme` on its root from the visitor's light or dark choice, and also carries `data-style="app"`. In dark, the `[data-style="app"][data-theme="dark"]` block gives the dashboard its own surface, border, button and accent, as the dashboard wireframe draws them, while the landing page's dark bands keep theirs. To change the dashboard's dark look, edit that block.
+The member dashboard sets `data-theme` on its root from the visitor's light or dark choice, and also carries `data-style="app"`. In dark, the `[data-style="app"][data-theme="dark"]` block gives the dashboard its own surface, border and accent, as the dashboard wireframe draws them, while the landing page's dark bands keep theirs. To change the dashboard's dark look, edit that block.
 
 ### Status colours
 
