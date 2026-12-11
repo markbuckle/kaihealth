@@ -50,11 +50,11 @@ export function ScoreRing({
           strokeLinecap="round"
           strokeDasharray={`${filled} ${circumference}`}
           transform="rotate(-90 74 74)"
-          className="stroke-accent"
+          className="stroke-ring"
         />
       </svg>
       <p className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className={cn('font-heading leading-flat tracking-display', styles.value)}>
+        <span className={cn('font-heading text-score leading-flat tracking-display', styles.value)}>
           {score}
         </span>
         <span className={cn('font-label text-text-muted', styles.caption)}>{caption}</span>
