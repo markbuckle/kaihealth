@@ -3,18 +3,19 @@ import { cn } from '../../lib/cn';
 import { AccentText } from './accent-text';
 import { Eyebrow } from './eyebrow';
 
-export const sectionVariants = ['page', 'surface'] as const;
+export const sectionVariants = ['page', 'canvas', 'sand'] as const;
 export type SectionVariant = (typeof sectionVariants)[number];
 
-const variants: Record<SectionVariant, string> = {
-  page: 'bg-page',
-  surface: 'bg-surface',
+// the colour theme each band sets for everything inside it; page keeps the theme it sits in
+const themes: Record<SectionVariant, string | undefined> = {
+  page: undefined,
+  canvas: 'canvas',
+  sand: 'sand',
 };
 
 type SectionProps = {
   id?: string;
   variant?: SectionVariant;
-  theme?: 'light' | 'dark';
   labelledBy?: string;
   className?: string;
   containerClassName?: string;
@@ -25,7 +26,6 @@ type SectionProps = {
 export function Section({
   id,
   variant = 'page',
-  theme,
   labelledBy,
   className,
   containerClassName,
@@ -34,9 +34,9 @@ export function Section({
   return (
     <section
       id={id}
-      data-theme={theme}
+      data-theme={themes[variant]}
       aria-labelledby={labelledBy}
-      className={cn('scroll-mt-4 px-gutter py-section-y text-text', variants[variant], className)}
+      className={cn('scroll-mt-4 bg-page px-gutter py-section-y text-text', className)}
     >
       <div className={cn('mx-auto max-w-content', containerClassName)}>{children}</div>
     </section>

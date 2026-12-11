@@ -17,13 +17,14 @@ const copy = hero.dashboard;
 const resultsColumns = 'grid-cols-[5fr_4fr]';
 
 // A picture of the product built from synthetic sample data. It sits in the dark hero
-// but keeps the light theme, as the real dashboard would.
+// but wears the real dashboard's light look, so data-style brings that look's colours and fonts.
 export function HeroDashboard({ className }: { className?: string }) {
   return (
     <figure
+      data-style="app"
       data-theme="light"
       aria-label="Example dashboard showing synthetic sample results"
-      className={cn('w-full max-w-sm text-text lg:max-w-dashboard', className)}
+      className={cn('w-full max-w-sm font-body text-text lg:max-w-dashboard', className)}
     >
       <CompactDashboard />
       <FullDashboard />
@@ -35,7 +36,7 @@ function CompactDashboard() {
   return (
     <Card className="px-5 pt-5 pb-2 lg:hidden">
       <div className="flex items-baseline justify-between pb-3.5">
-        <p className="font-medium text-16">{copy.title}</p>
+        <p className="font-semibold text-16">{copy.title}</p>
         <Eyebrow as="span" variant="card" className="text-10">
           {copy.sampleLabel}
         </Eyebrow>
@@ -54,7 +55,7 @@ function CompactDashboard() {
               <span className="font-label text-13">
                 {formatValue(biomarker, latest.valueQuantity.value)}
               </span>
-              <StatusPill status={status} />
+              <StatusPill variant="dot" status={status} className="text-13" />
             </li>
           );
         })}
@@ -70,7 +71,7 @@ function FullDashboard() {
   return (
     <Card className="hidden overflow-hidden lg:block">
       <div className="flex h-16 items-center justify-between border-border border-b px-7">
-        <p className="font-medium text-17">{copy.title}</p>
+        <p className="font-semibold text-17">{copy.title}</p>
         <div className="flex gap-1">
           {copy.tabs.map((tab, index) => (
             <Chip key={tab} variant="ghost" selected={index === 0}>
@@ -82,7 +83,7 @@ function FullDashboard() {
       <div className="flex">
         <div className="flex w-75 shrink-0 flex-col gap-5 border-border border-r p-7">
           <p className="flex flex-col gap-1.5">
-            <span className="font-label text-56 leading-flat tracking-number">{total}</span>
+            <span className="font-heading text-56 leading-flat tracking-display">{total}</span>
             <span className="text-14 text-text-muted">{copy.totalLabel}</span>
           </p>
           <div aria-hidden="true" className="flex gap-0.75">
@@ -111,7 +112,12 @@ function FullDashboard() {
           </ul>
           <Eyebrow variant="card">{copy.sampleLabel}</Eyebrow>
         </div>
-        <div className={cn('grid min-w-0 flex-1 items-start gap-4 bg-surface p-7', resultsColumns)}>
+        <div
+          className={cn(
+            'grid min-w-0 flex-1 items-start gap-4 bg-canvas bg-(image:--canvas-glow) bg-no-repeat p-7',
+            resultsColumns,
+          )}
+        >
           {featured ? <BiomarkerCard series={featured} sampleLabel={copy.sampleLabel} /> : null}
           <div className="flex flex-col gap-4">
             {others.map((series) => (

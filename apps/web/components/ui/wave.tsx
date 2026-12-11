@@ -32,7 +32,7 @@ export function Wave({ variant, className }: { variant: WaveVariant; className?:
       aria-hidden="true"
       className={cn('pointer-events-none block overflow-visible', className)}
     >
-      <path d={carve} className="fill-page" />
+      <path d={carve} data-theme="canvas" className="fill-page" />
       <path d={tail} data-theme="dark" className="fill-page" />
     </svg>
   );

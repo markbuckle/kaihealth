@@ -10,7 +10,7 @@ const variants: Record<ChipVariant, string> = {
   outline:
     'h-11 px-4.5 text-15 border-hairline text-text hover:bg-text/8 data-[state=active]:border-button data-[state=active]:bg-button data-[state=active]:text-button-text',
   ghost:
-    'h-8 px-3.5 text-13 text-text-muted data-[state=active]:bg-button data-[state=active]:text-button-text',
+    'h-8 px-3.5 text-13 text-text-muted data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-text',
   // the dashboard's smaller filter chips
   filter:
     'h-9 shrink-0 px-3.5 text-13 border-hairline text-text hover:bg-text/8 data-[state=active]:border-button data-[state=active]:bg-button data-[state=active]:text-button-text',

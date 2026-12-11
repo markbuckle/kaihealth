@@ -11,14 +11,17 @@ const planColumns = 'lg:grid-cols-[5fr_6fr]';
 
 export function Membership() {
   return (
-    <Section id={sectionIds.membership} labelledBy="membership-title">
+    <Section id={sectionIds.membership} variant="canvas" labelledBy="membership-title">
       <SectionHeading
         id="membership-title"
         variant="wide"
         eyebrow={membership.eyebrow}
         title={membership.title}
       />
-      <Card className={`mx-auto mt-12 grid max-w-list lg:mt-14 ${planColumns}`}>
+      <Card
+        data-theme="sand"
+        className={`text-text mx-auto mt-12 grid max-w-list lg:mt-14 ${planColumns}`}
+      >
         <div className="flex flex-col gap-6 border-border border-b p-8 lg:border-r lg:border-b-0 lg:p-12">
           <Eyebrow>{membership.planLabel}</Eyebrow>
           <p className="flex items-baseline gap-3">

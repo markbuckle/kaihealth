@@ -250,6 +250,17 @@ export const demoBiomarkers: Biomarker[] = [
     scale: { min: 20, max: 120 },
   },
   {
+    id: 'cystatin-c',
+    code: codeToConfirm('Cystatin C'),
+    name: 'Cystatin C',
+    shortName: 'cystatin C',
+    area: 'kidney',
+    unit: unit('mg/L'),
+    precision: 2,
+    referenceRange: zones(highIsWorse, [0.85, 1, 1.2]),
+    scale: { min: 0.5, max: 1.5 },
+  },
+  {
     id: 'tsh',
     code: loinc('3016-3', 'Thyrotropin [Units/volume] in Serum or Plasma'),
     name: 'TSH',
@@ -263,7 +274,8 @@ export const demoBiomarkers: Biomarker[] = [
 ];
 
 // Oldest first. Values come from the wireframe's results screen; April is the October value
-// minus each "since April" change it shows. Only the month of the April draw is known.
+// minus each "since April" change it shows. Cystatin C is not in the wireframe, so its values are
+// made up. Only the month of the April draw is known.
 export const demoDraws: Draw[] = [
   {
     drawn: '2026-04',
@@ -287,6 +299,7 @@ export const demoDraws: Draw[] = [
       platelets: 232,
       'white-blood-cells': 5.8,
       egfr: 96,
+      'cystatin-c': 0.82,
       tsh: 2,
     },
   },
@@ -313,6 +326,7 @@ export const demoDraws: Draw[] = [
       platelets: 240,
       'white-blood-cells': 6.1,
       egfr: 98,
+      'cystatin-c': 0.78,
       tsh: 2.1,
     },
   },

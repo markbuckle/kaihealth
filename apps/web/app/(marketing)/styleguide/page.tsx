@@ -33,10 +33,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// the landing page's light and dark bands, and the dashboard's own dark mode
+// the landing page's colour bands, and the dashboard's own dark mode
 const themes = [
   { key: 'light', title: 'Light theme', theme: 'light', style: undefined },
   { key: 'dark', title: 'Dark theme', theme: 'dark', style: undefined },
+  { key: 'canvas', title: 'Canvas theme', theme: 'canvas', style: undefined },
+  { key: 'sand', title: 'Sand theme', theme: 'sand', style: undefined },
   { key: 'dashboard-dark', title: 'Dashboard dark theme', theme: 'dark', style: 'app' },
 ] as const;
 

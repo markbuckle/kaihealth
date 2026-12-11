@@ -7,7 +7,7 @@ import { Section, SectionHeading } from './ui/section';
 
 export function Trust() {
   return (
-    <Section variant="surface" labelledBy="trust-title">
+    <Section variant="sand" labelledBy="trust-title">
       <SectionHeading id="trust-title" eyebrow={trust.eyebrow} title={trust.title} />
       <div className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16">
         {trust.cards.map((card) => (

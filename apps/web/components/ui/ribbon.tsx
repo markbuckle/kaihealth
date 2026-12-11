@@ -8,7 +8,7 @@ import { cn } from '../../lib/cn';
 // The runtime is large and needs the browser, so it loads after the page and never on the server
 const Spline = dynamic(() => import('@splinetool/react-spline'), { ssr: false });
 
-// one-off: the ribbon colours are baked into the scene file as the swirl palette hex values,
+// one-off: the ribbon colours are baked into the scene files, matched to the browns and greys in tokens.css,
 // so a palette change also needs a re-export from Spline
 const scenes = {
   hero: '/spline/hero-ribbon.splinecode',

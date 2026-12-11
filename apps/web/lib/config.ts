@@ -7,10 +7,10 @@ export const siteConfig = {
 } as const;
 
 // Each logo is the newest file in design/logos whose name starts with its prefix, so a new
-// version (kai-health-logo-blue-v2.svg) is picked up with no code change. To use another
+// version (kai-health-logo-trial-dark-v2.svg) is picked up with no code change. To use another
 // file, change the prefix.
 export const logoFiles = {
-  landing: 'kai-health-logo-blue',
+  landing: 'kai-health-logo-trial-dark',
   // the dashboard picks one for its light or dark theme
   dashboardLight: 'kai-health-logo-trial',
   dashboardDark: 'kai-health-logo-trial-dark',
