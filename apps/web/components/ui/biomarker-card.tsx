@@ -43,17 +43,17 @@ export function BiomarkerCard({
   const change = styles.showDetail ? describeChange(series) : null;
 
   return (
-    <Card as="article" className={cn('flex flex-col', styles.card, className)}>
+    <Card as="article" variant="lit" className={cn('flex flex-col', styles.card, className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
           <Eyebrow variant="card">{sampleLabel ? `${area} · ${sampleLabel}` : area}</Eyebrow>
-          <h3 className={cn('font-medium leading-title', styles.title)}>{biomarker.name}</h3>
+          <h3 className={cn('font-semibold leading-title', styles.title)}>{biomarker.name}</h3>
         </div>
-        {/* the status alone keeps the pill short; the range bar shows which way it leans */}
-        <StatusPill status={status} />
+        {/* the status alone keeps the label short; the range bar shows which way it leans */}
+        <StatusPill variant="dot" status={status} className="text-13" />
       </div>
       <p className="flex flex-wrap items-baseline gap-2">
-        <span className={cn('font-label leading-flat tracking-number', styles.value)}>
+        <span className={cn('font-heading leading-flat tracking-display', styles.value)}>
           {formatValue(biomarker, value)}
         </span>
         <span className="font-label text-13 text-text-muted">{biomarker.unit.display}</span>

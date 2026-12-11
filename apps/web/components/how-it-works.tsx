@@ -9,7 +9,7 @@ type Illustration = (typeof howItWorks.steps)[number]['illustration'];
 
 export function HowItWorks() {
   return (
-    <Section id={sectionIds.howItWorks} labelledBy="how-it-works-title">
+    <Section id={sectionIds.howItWorks} variant="canvas" labelledBy="how-it-works-title">
       <SectionHeading
         id="how-it-works-title"
         eyebrow={howItWorks.eyebrow}
@@ -27,7 +27,11 @@ export function HowItWorks() {
               </span>
               <span aria-hidden="true" className="h-px flex-1 bg-border" />
             </div>
-            <Card variant="tile" className="flex h-44 items-center justify-center overflow-hidden">
+            <Card
+              variant="tile"
+              data-theme="sand"
+              className="text-text flex h-44 items-center justify-center overflow-hidden"
+            >
               <StepIllustration kind={step.illustration} />
             </Card>
             <h3 className="font-heading text-36 leading-display tracking-display">{step.title}</h3>

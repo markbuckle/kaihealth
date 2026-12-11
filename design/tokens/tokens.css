@@ -489,6 +489,32 @@
 }
 
 /*
+  The landing page's two band colours, taken from the light dashboard. "canvas" is the dashboard's
+  brown background and "sand" a paler step of its cards. Text on the brown is darker than the
+  dashboard's headings there, because small text needs the contrast. A card on a canvas band
+  carries data-theme="sand", so its contents use the sand roles.
+*/
+[data-theme="canvas"] {
+  --color-page: var(--color-sand-400);
+  --color-text: var(--color-neutral-900);
+  --color-text-muted: var(--color-neutral-800);
+  --color-border: color-mix(in srgb, var(--color-neutral-900) 35%, var(--color-sand-400));
+  --color-link: var(--color-neutral-900);
+  --color-accent: var(--color-neutral-0);
+}
+
+[data-theme="sand"] {
+  --color-page: var(--color-sand-100);
+  --color-card: var(--color-sand-200);
+  --color-surface: var(--color-sand-200);
+  --color-text: var(--color-neutral-650);
+  --color-text-muted: var(--color-neutral-600);
+  --color-border: color-mix(in srgb, var(--color-trial-accent) 35%, var(--color-sand-200));
+  --color-link: var(--color-trial-accent);
+  --color-accent: var(--color-trial-accent);
+}
+
+/*
   data-theme="light" switches back to the light roles inside a dark band, for example the
   light dashboard card in the dark hero. It repeats the light colour roles above, so change
   both when a light colour role changes.

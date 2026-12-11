@@ -12,11 +12,11 @@ const tokensPath = join(
 // [foreground role, background role, minimum ratio]. 4.5 is AA for body text,
 // 3 is AA for large text and for icons and graphics.
 const textRoles = ['text', 'text-muted', 'link'];
-const backgrounds = ['page', 'card', 'canvas', 'surface'];
+const allBackgrounds = ['page', 'card', 'canvas', 'surface'];
 // status colours only mark dots, zones and charts; labels stay in the text colour
 const graphicRoles = ['accent', 'status-good', 'status-neutral', 'status-warn', 'status-flag'];
 
-const pairs = [
+const pairsOn = (backgrounds) => [
   ...textRoles.flatMap((role) => backgrounds.map((background) => [role, background, 4.5])),
   ['button-text', 'button', 4.5],
   ...graphicRoles.flatMap((role) => backgrounds.map((background) => [role, background, 3])),
@@ -40,6 +40,8 @@ function declarationsIn(headerPattern) {
 
 const light = declarationsIn('@theme static');
 const dark = { ...light, ...declarationsIn('\\[data-theme="dark"\\]') };
+const sand = { ...light, ...declarationsIn('\\[data-theme="sand"\\]') };
+const canvas = { ...light, ...declarationsIn('\\[data-theme="canvas"\\]') };
 const dashboardDark = {
   ...dark,
   ...declarationsIn('\\[data-style="app"\\]\\[data-theme="dark"\\]'),
@@ -74,12 +76,15 @@ function ratio(a, b) {
 }
 
 const rows = [];
-for (const [theme, tokens] of [
-  ['light', light],
-  ['dark', dark],
-  ['dashboard dark', dashboardDark],
+for (const [theme, tokens, backgrounds] of [
+  ['light', light, allBackgrounds],
+  ['dark', dark, allBackgrounds],
+  ['dashboard dark', dashboardDark, allBackgrounds],
+  ['sand', sand, ['page', 'card', 'surface']],
+  // cards on a canvas band carry the sand theme
+  ['canvas', canvas, ['page']],
 ]) {
-  for (const [fg, bg, minimum] of pairs) {
+  for (const [fg, bg, minimum] of pairsOn(backgrounds)) {
     const fgHex = resolve(tokens, `color-${fg}`);
     const bgHex = resolve(tokens, `color-${bg}`);
     const fgRgb = fgHex && toRgb(fgHex);

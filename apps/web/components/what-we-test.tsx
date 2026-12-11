@@ -10,7 +10,7 @@ import { Tabs } from './ui/tabs';
 
 export function WhatWeTest() {
   return (
-    <Section id={sectionIds.whatWeTest} labelledBy="what-we-test-title">
+    <Section id={sectionIds.whatWeTest} variant="canvas" labelledBy="what-we-test-title">
       <SectionHeading
         id="what-we-test-title"
         eyebrow={whatWeTest.eyebrow}
@@ -45,7 +45,13 @@ function TestList({ category }: { category: TestCategory }) {
   return (
     <ul className="mx-auto grid max-w-list gap-3 md:grid-cols-2">
       {category.tests.map((test) => (
-        <Card as="li" variant="row" key={test} className="flex items-center gap-3.5 px-6 py-4">
+        <Card
+          as="li"
+          variant="row"
+          key={test}
+          data-theme="sand"
+          className="bg-card text-text flex items-center gap-3.5 px-6 py-4"
+        >
           <Icon name="check" className="text-accent" />
           <span className="flex-1 text-17">{test}</span>
           <Eyebrow as="span" variant="card">
