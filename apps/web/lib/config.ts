@@ -11,6 +11,8 @@ export const siteConfig = {
 // file, change the prefix.
 export const logoFiles = {
   landing: 'kai-health-logo-trial-dark',
+  // the landing page's original look (lib/look.ts)
+  landingOriginal: 'kai-health-logo-blue',
   // the dashboard picks one for its light or dark theme
   dashboardLight: 'kai-health-logo-trial',
   dashboardDark: 'kai-health-logo-trial-dark',

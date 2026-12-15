@@ -6,18 +6,24 @@ import { HowItWorks } from '../../components/how-it-works';
 import { Membership } from '../../components/membership';
 import { Trust } from '../../components/trust';
 import { WhatWeTest } from '../../components/what-we-test';
+import { parseLook } from '../../lib/look';
 
-export default function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ look?: string | string[] }>;
+}) {
+  const look = parseLook((await searchParams).look);
   return (
-    <>
-      <Hero />
+    <div data-look={look} className="contents">
+      <Hero look={look} />
       <HowItWorks />
-      <DashboardPreview />
+      <DashboardPreview look={look} />
       <WhatWeTest />
       <Trust />
       <Membership />
       <Faq />
-      <FinalCta />
-    </>
+      <FinalCta look={look} />
+    </div>
   );
 }

@@ -40,7 +40,11 @@ export function Logo({
           <LogoImage name="dashboardDark" className="hidden in-data-[theme=dark]:block" />
         </>
       ) : (
-        <LogoImage name="landing" />
+        // the same for the landing page's original look, which brings back its first logo
+        <>
+          <LogoImage name="landing" className="original:hidden" />
+          <LogoImage name="landingOriginal" className="hidden original:block" />
+        </>
       )}
     </Link>
   );

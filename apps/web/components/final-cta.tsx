@@ -1,4 +1,5 @@
 import { finalCta } from '../content/landing';
+import type { Look } from '../lib/look';
 import { AccentText } from './ui/accent-text';
 import { ButtonLink } from './ui/button';
 import { Eyebrow } from './ui/eyebrow';
@@ -25,7 +26,7 @@ const ribbonWindow =
 const ribbonFrame =
   'aspect-[2/3] h-[calc(100%*15/11)] xl:h-[calc(100%*15/11*1.35)] xl:-translate-x-[7.8%] xl:-translate-y-[2.6%] [mask-image:linear-gradient(to_bottom,black_66.4%,transparent_73.3%)] lg:[mask-image:none]';
 
-export function FinalCta() {
+export function FinalCta({ look }: { look: Look }) {
   return (
     <div className="relative">
       <section
@@ -56,7 +57,7 @@ export function FinalCta() {
         </div>
       </section>
       <div className={ribbonWindow}>
-        <Ribbon variant="cta" className={ribbonFrame} />
+        <Ribbon variant="cta" look={look} className={ribbonFrame} />
       </div>
     </div>
   );

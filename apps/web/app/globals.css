@@ -19,6 +19,14 @@
 }
 
 /*
+  The landing page's looks (lib/look.ts). The page carries data-look, and :has() lets anything in
+  the document, the header and footer included, follow it: landing: styles only the landing page,
+  original: only its original look.
+*/
+@custom-variant landing (&:where(:root:has([data-look]) *));
+@custom-variant original (&:where(:root:has([data-look="original"]) *));
+
+/*
   Border classes. Each sets width and style from a border token in tokens.css and takes the
   border role as its colour. They sit here because @utility cannot be inside a layered import.
   A new border token needs one matching block below.
@@ -132,6 +140,48 @@
   transform-box: view-box;
   transform-origin: 12px 12px;
   vector-effect: non-scaling-stroke;
+}
+
+/* the history icon's hands sweep one turn round the clock face, the way its arrow points */
+.kai-hands {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+
+@keyframes kai-hands {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/*
+  The look switch's clock turns over in two halves. The clicked clock spins against its arrow's
+  way as it collapses inward to nothing. The clock that appears with the other look starts small,
+  part way round the same spin, and grows into place with a slight spring. It is mirrored, so its
+  half spins the same way the first half did.
+*/
+@keyframes kai-turn-out {
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: rotate(-180deg) scale(0);
+  }
+}
+
+@keyframes kai-turn-in {
+  from {
+    opacity: 0.5;
+    transform: rotate(-180deg) scale(0.2);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
 }
 
 @keyframes kai-sun {
@@ -280,6 +330,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .kai-turn-out {
+    animation: kai-turn-out 240ms cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  }
+  .kai-turn-in {
+    animation: kai-turn-in 480ms cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
   .kai-motion-trigger:is(:hover, :focus-visible) .kai-bell {
     animation: kai-bell 700ms ease-in-out;
   }
@@ -288,6 +344,9 @@
   }
   .kai-motion-trigger:is(:hover, :focus-visible) .kai-rays {
     animation: kai-rays 800ms ease-in-out;
+  }
+  .kai-motion-trigger:is(:hover, :focus-visible) .kai-hands {
+    animation: kai-hands 800ms var(--ease-standard);
   }
   .kai-motion-trigger:is(:hover, :focus-visible) .kai-moon {
     animation: kai-moon 1400ms ease-in-out;

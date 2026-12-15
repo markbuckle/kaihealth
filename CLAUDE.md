@@ -32,6 +32,7 @@ apps/web/
   content/demo/              synthetic demo member, results and plan
   public/spline/             Spline scene exports (.splinecode), served from our own origin
   lib/config.ts              brand name, routes, feature flags
+  lib/look.ts                the landing page's current and original look, switched by ?look=original
   lib/health/                domain types and pure functions: statuses, scores, formatting
   lib/member-data.ts         the one place dashboard pages read member data from
   lib/theme.ts               the dashboard theme cookie
@@ -68,6 +69,7 @@ packages/ and Turborepo come only when a second app needs shared code. Ask befor
 - Components use role tokens by default. Any component may use a named value directly.
 - One-off values inside a component are allowed for experiments. Mark them `// one-off:` with a reason so they can be promoted to tokens if they stick.
 - `data-theme="dark"` on any element re-points the colour roles inside it. A `data-style="..."` attribute may re-point font, border or radius roles the same way. The dashboard root carries `data-style="app"`, which adds the dashboard's own dark surface, border, button and accent. See `design/README.md`.
+- The landing page has two looks: the current one and the original from before the dashboard colours came to it. A header link switches them through `?look=original` (`lib/look.ts`), so nothing is stored. The page carries `data-look`; the `original:` and `landing:` variants in `globals.css` and a few rules in `tokens.css` key off it. A change to the landing page's design applies to the current look; leave the original as it is.
 - The dashboard has a light and dark toggle. The choice is kept in one cookie holding only `light` or `dark`, scoped to `/dashboard`. Without it the dashboard follows the system setting. The landing page never changes theme.
 - All fonts load in `apps/web/app/fonts.ts` with `next/font`. No runtime requests to a font host.
 
