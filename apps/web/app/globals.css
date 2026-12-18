@@ -142,23 +142,76 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* the history icon's hands sweep one turn round the clock face, the way its arrow points */
-.kai-hands {
-  transform-box: view-box;
-  transform-origin: 12px 12px;
+/*
+  The look switch's crystal ball (ui/crystal-ball.tsx), lit from the upper left. Its variant
+  sets --orb-light and --orb-deep. A wisp of light swirls slowly inside it (::before) under a
+  fixed glint (::after), and hovering makes it glow brighter and lift a little.
+*/
+.kai-orb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 40% 35%, var(--orb-light) 10%, var(--orb-deep) 95%);
+  box-shadow:
+    inset -2px -3px 4px color-mix(in srgb, black 30%, var(--orb-deep)),
+    inset 1px 1px 2px rgb(255 255 255 / 0.55),
+    0 0 8px color-mix(in srgb, var(--orb-light) 45%, transparent);
+  transition:
+    box-shadow var(--duration-fast) var(--ease-standard),
+    scale var(--duration-fast) var(--ease-standard);
 }
 
-@keyframes kai-hands {
+.kai-orb::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgb(255 255 255 / 0.7) 12%,
+    transparent 28%,
+    var(--orb-light) 48%,
+    transparent 62%,
+    rgb(255 255 255 / 0.5) 78%,
+    transparent
+  );
+  filter: blur(2px);
+  mix-blend-mode: soft-light;
+}
+
+.kai-orb::after {
+  content: "";
+  position: absolute;
+  top: 14%;
+  left: 20%;
+  width: 36%;
+  height: 22%;
+  border-radius: 9999px;
+  background: radial-gradient(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%);
+  rotate: -30deg;
+}
+
+.kai-motion-trigger:is(:hover, :focus-visible) .kai-orb {
+  scale: 1.05;
+  box-shadow:
+    inset -2px -3px 4px color-mix(in srgb, black 30%, var(--orb-deep)),
+    inset 1px 1px 2px rgb(255 255 255 / 0.55),
+    0 0 10px color-mix(in srgb, var(--orb-light) 60%, transparent);
+}
+
+@keyframes kai-orb-swirl {
   to {
-    transform: rotate(-360deg);
+    rotate: 360deg;
   }
 }
 
 /*
-  The look switch's clock turns over in two halves. The clicked clock spins against its arrow's
-  way as it collapses inward to nothing. The clock that appears with the other look starts small,
-  part way round the same spin, and grows into place with a slight spring. It is mirrored, so its
-  half spins the same way the first half did.
+  The look switch's ball turns over in two halves. The clicked ball spins as it collapses inward
+  to nothing. The other look's ball starts small, part way round the same spin, and grows into
+  place with a slight spring.
 */
 @keyframes kai-turn-out {
   80% {
@@ -345,8 +398,8 @@
   .kai-motion-trigger:is(:hover, :focus-visible) .kai-rays {
     animation: kai-rays 800ms ease-in-out;
   }
-  .kai-motion-trigger:is(:hover, :focus-visible) .kai-hands {
-    animation: kai-hands 800ms var(--ease-standard);
+  .kai-orb::before {
+    animation: kai-orb-swirl 6s linear infinite;
   }
   .kai-motion-trigger:is(:hover, :focus-visible) .kai-moon {
     animation: kai-moon 1400ms ease-in-out;

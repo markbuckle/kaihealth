@@ -11,7 +11,6 @@ export const iconNames = [
   'shield',
   'bell',
   'sparkle',
-  'history',
   'sun',
   'chevron-down',
   'chevron-right',
@@ -37,14 +36,6 @@ type Part = { d: string; className?: string };
 const paths: Record<IconName, string | { parts: Part[] }> = {
   bell: 'M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0',
   sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
-  // a clock with an arrow turning back round it; its hands can sweep on their own
-  history: {
-    parts: [
-      { d: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9' },
-      { d: 'M4.5 5v4h4' },
-      { d: 'M12 8.5V12l2.5 1.5', className: 'kai-hands' },
-    ],
-  },
   sun: {
     parts: [
       { d: 'M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z' },
