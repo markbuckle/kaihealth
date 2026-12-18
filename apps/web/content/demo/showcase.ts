@@ -5,7 +5,7 @@
 import { resultSeries, resultsOn, statusCounts } from '../../lib/health/results';
 import { demoBiomarkers, demoDraws } from './results';
 
-const showcaseIds = ['apob', 'vitamin-d', 'hs-crp'];
+const showcaseIds = ['apob', 'vitamin-d', 'cystatin-c'];
 
 const series = resultSeries(demoBiomarkers, demoDraws);
 const latestDraw = demoDraws.at(-1);

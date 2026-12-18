@@ -17,6 +17,12 @@ export const headerActions = {
   start: { label: 'Start testing', href: routes.comingSoon },
 } satisfies Record<string, NavLink>;
 
+// the landing page's look switch in the header, named for the look each link shows
+export const lookSwitch = {
+  toOriginal: 'Show the original landing page',
+  toCurrent: 'Show the current landing page',
+};
+
 export const footer = {
   blurb: 'A preventive health membership for people in Canada.',
   // placeholder destinations: About, Clinicians, Contact, Privacy and Terms have no pages yet
