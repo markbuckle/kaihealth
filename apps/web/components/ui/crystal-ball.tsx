@@ -18,7 +18,5 @@ export function CrystalBall({
   variant: CrystalBallVariant;
   className?: string;
 }) {
-  return (
-    <span aria-hidden="true" className={cn('kai-orb size-5', variants[variant], className)} />
-  );
+  return <span aria-hidden="true" className={cn('kai-orb size-5', variants[variant], className)} />;
 }
