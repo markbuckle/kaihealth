@@ -13,7 +13,7 @@ const sampleLabel = hero.dashboard.sampleLabel;
 export function DashboardPreview({ look }: { look: Look }) {
   const finish = lookFinishes[look];
   return (
-    <Section variant="sand" labelledBy="dashboard-preview-title">
+    <Section variant="slate" edge="wave-both" labelledBy="dashboard-preview-title">
       <SectionHeading
         id="dashboard-preview-title"
         variant="wide"

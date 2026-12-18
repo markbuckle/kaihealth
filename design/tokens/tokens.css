@@ -264,8 +264,10 @@
 
 /* ---------------------------------------------------------------------------
    Tier 2: roles (dark theme)
-   data-theme="dark" on any element re-points the roles for everything inside it.
+   data-theme="dark" on any element re-points the roles for everything inside it. The landing
+   page's slate bands start from the same roles (the slate rule below).
    --------------------------------------------------------------------------- */
+[data-theme="slate"],
 [data-theme="dark"] {
   --color-page: var(--color-neutral-900);
   --color-card: var(--color-neutral-800);
@@ -318,6 +320,17 @@
       color-mix(in srgb, var(--color-neutral-400) 18%, transparent),
       transparent
     );
+}
+
+/*
+  The landing page's slate bands: the dark roles on a warm charcoal, a step lighter than the
+  hero, with darker cards set into it.
+*/
+[data-theme="slate"] {
+  --color-page: var(--color-neutral-750);
+  --color-card: var(--color-neutral-800);
+  --color-surface: var(--color-neutral-800);
+  --color-border: var(--color-neutral-600);
 }
 
 /*
@@ -516,12 +529,14 @@
   data-theme="light" switches back to the light roles inside a dark band, for example the
   light dashboard card in the dark hero. It repeats the light colour roles above, so change
   both when a light colour role changes.
-  The landing page's original look (lib/look.ts) had no canvas or sand bands: there they take the
-  light roles too, and the rule after this one paints sand bands in the old surface grey.
+  The landing page's original look (lib/look.ts) had no canvas, sand or slate bands: there they
+  take the light roles too, and the rule after this one paints sand and slate bands in the old
+  surface grey.
 */
 [data-theme="light"],
 :root:has([data-look="original"]) [data-theme="canvas"],
-:root:has([data-look="original"]) [data-theme="sand"] {
+:root:has([data-look="original"]) [data-theme="sand"],
+:root:has([data-look="original"]) [data-theme="slate"] {
   --color-page: var(--color-neutral-0);
   --color-card: var(--color-neutral-0);
   --color-canvas: var(--color-neutral-100);
@@ -550,7 +565,8 @@
   The original look's grey bands, and its sky blue buttons and links on the dark bands. Its light
   sample dashboard in the dark hero has a plain grey canvas, without the dark band's glow.
 */
-:root:has([data-look="original"]) [data-theme="sand"] {
+:root:has([data-look="original"]) [data-theme="sand"],
+:root:has([data-look="original"]) [data-theme="slate"] {
   --color-page: var(--color-neutral-100);
 }
 

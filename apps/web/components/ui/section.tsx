@@ -2,8 +2,9 @@ import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { AccentText } from './accent-text';
 import { Eyebrow } from './eyebrow';
+import { Wave } from './wave';
 
-export const sectionVariants = ['page', 'canvas', 'sand'] as const;
+export const sectionVariants = ['page', 'canvas', 'sand', 'slate'] as const;
 export type SectionVariant = (typeof sectionVariants)[number];
 
 // the colour theme each band sets for everything inside it; page keeps the theme it sits in
@@ -11,11 +12,20 @@ const themes: Record<SectionVariant, string | undefined> = {
   page: undefined,
   canvas: 'canvas',
   sand: 'sand',
+  slate: 'slate',
 };
+
+// Which edges of a band curve into the canvas band beside it. The original look keeps them
+// straight. The bottom wave is the top one turned round, so the two edges never mirror each other.
+export const sectionEdges = ['straight', 'wave-top', 'wave-both'] as const;
+export type SectionEdge = (typeof sectionEdges)[number];
+
+const waveClassName = 'absolute inset-x-0 h-8 w-full original:hidden lg:h-14';
 
 type SectionProps = {
   id?: string;
   variant?: SectionVariant;
+  edge?: SectionEdge;
   labelledBy?: string;
   className?: string;
   containerClassName?: string;
@@ -26,6 +36,7 @@ type SectionProps = {
 export function Section({
   id,
   variant = 'page',
+  edge = 'straight',
   labelledBy,
   className,
   containerClassName,
@@ -36,8 +47,16 @@ export function Section({
       id={id}
       data-theme={themes[variant]}
       aria-labelledby={labelledBy}
-      className={cn('scroll-mt-4 bg-page px-gutter py-section-y text-text', className)}
+      className={cn(
+        'scroll-mt-4 bg-page px-gutter py-section-y text-text',
+        edge !== 'straight' && 'relative',
+        className,
+      )}
     >
+      {edge !== 'straight' ? <Wave variant="band" className={cn(waveClassName, 'top-0')} /> : null}
+      {edge === 'wave-both' ? (
+        <Wave variant="band" className={cn(waveClassName, 'bottom-0 rotate-180')} />
+      ) : null}
       <div className={cn('mx-auto max-w-content', containerClassName)}>{children}</div>
     </section>
   );

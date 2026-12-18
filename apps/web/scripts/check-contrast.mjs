@@ -40,6 +40,7 @@ function declarationsIn(headerPattern) {
 
 const light = declarationsIn('@theme static');
 const dark = { ...light, ...declarationsIn('\\[data-theme="dark"\\]') };
+const slate = { ...dark, ...declarationsIn('\\[data-theme="slate"\\]') };
 const sand = { ...light, ...declarationsIn('\\[data-theme="sand"\\]') };
 const canvas = { ...light, ...declarationsIn('\\[data-theme="canvas"\\]') };
 const dashboardDark = {
@@ -80,6 +81,7 @@ for (const [theme, tokens, backgrounds] of [
   ['light', light, allBackgrounds],
   ['dark', dark, allBackgrounds],
   ['dashboard dark', dashboardDark, allBackgrounds],
+  ['slate', slate, ['page', 'card', 'surface']],
   ['sand', sand, ['page', 'card', 'surface']],
   // cards on a canvas band carry the sand theme
   ['canvas', canvas, ['page']],
