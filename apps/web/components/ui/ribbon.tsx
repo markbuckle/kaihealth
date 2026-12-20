@@ -4,21 +4,38 @@ import type { Application } from '@splinetool/runtime';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '../../lib/cn';
+import type { Look } from '../../lib/look';
 
 // The runtime is large and needs the browser, so it loads after the page and never on the server
 const Spline = dynamic(() => import('@splinetool/react-spline'), { ssr: false });
 
-// one-off: the ribbon colours are baked into the scene file as the swirl palette hex values,
-// so a palette change also needs a re-export from Spline
+// one-off: the ribbon colours are baked into the scene files, matched to the browns and greys in tokens.css,
+// so a palette change also needs a re-export from Spline. The original look's scenes keep the
+// swirl palette the landing page started with.
 const scenes = {
-  hero: '/spline/hero-ribbon.splinecode',
-  cta: '/spline/cta-ribbon.splinecode',
-} as const;
+  hero: {
+    current: '/spline/hero-ribbon.splinecode',
+    original: '/spline/hero-ribbon-original.splinecode',
+  },
+  cta: {
+    current: '/spline/cta-ribbon.splinecode',
+    original: '/spline/cta-ribbon-original.splinecode',
+  },
+} as const satisfies Record<string, Record<Look, string>>;
 
 export type RibbonVariant = keyof typeof scenes;
 
 // The scene file is served from our own public folder, so no request goes to Spline's servers.
-export function Ribbon({ variant, className }: { variant: RibbonVariant; className?: string }) {
+export function Ribbon({
+  variant,
+  look = 'current',
+  className,
+}: {
+  variant: RibbonVariant;
+  look?: Look;
+  className?: string;
+}) {
+  const scene = scenes[variant][look];
   const frame = useRef<HTMLDivElement>(null);
   const [app, setApp] = useState<Application | null>(null);
 
@@ -37,8 +54,10 @@ export function Ribbon({ variant, className }: { variant: RibbonVariant; classNa
         className,
       )}
     >
+      {/* keyed by scene, so a look switch loads the other scene afresh */}
       <Spline
-        scene={scenes[variant]}
+        key={scene}
+        scene={scene}
         htmlContentMode="none"
         onLoad={(loaded) => {
           // The scene keeps its editor background, so the page shows through only once it is cleared

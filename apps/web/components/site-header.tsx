@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { headerActions, primaryNav } from '../content/site';
+import { LookSwitch } from './look-switch';
 import { ButtonLink } from './ui/button';
 import { Logo } from './ui/logo';
 import { MobileMenu } from './ui/mobile-menu';
@@ -24,6 +26,10 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2 lg:gap-6">
+          {/* it reads the URL, which static pages only know in the browser; it shows on the landing page alone */}
+          <Suspense fallback={null}>
+            <LookSwitch />
+          </Suspense>
           <Link
             href={headerActions.logIn.href}
             className="hidden min-h-11 items-center font-medium text-15 lg:flex"

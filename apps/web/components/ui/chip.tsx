@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 
-export const chipVariants = ['outline', 'ghost', 'filter', 'tag'] as const;
+export const chipVariants = ['outline', 'ghost', 'ghost-solid', 'filter', 'tag'] as const;
 export type ChipVariant = (typeof chipVariants)[number];
 
 // The selected look keys off data-state="active", which Radix Tabs sets on its triggers,
@@ -10,6 +10,9 @@ const variants: Record<ChipVariant, string> = {
   outline:
     'h-11 px-4.5 text-15 border-hairline text-text hover:bg-text/8 data-[state=active]:border-button data-[state=active]:bg-button data-[state=active]:text-button-text',
   ghost:
+    'h-8 px-3.5 text-13 text-text-muted data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-text',
+  // ghost with a filled selection, as in the landing page's original look
+  'ghost-solid':
     'h-8 px-3.5 text-13 text-text-muted data-[state=active]:bg-button data-[state=active]:text-button-text',
   // the dashboard's smaller filter chips
   filter:
