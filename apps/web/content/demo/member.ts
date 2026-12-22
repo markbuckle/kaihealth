@@ -1,6 +1,9 @@
 // SYNTHETIC DEMO DATA. An invented member and clinician for the demo dashboard.
 // None of this belongs to a real person and none of it is medical guidance.
 
+// the same member's id in the database, fixed in supabase/seed.sql
+export const demoMemberId = '7f3c9a52-4d1e-4b8a-9c61-2e5f0a7b8d14';
+
 export const demoMember = {
   firstName: 'Alex',
   lastName: 'Morgan',

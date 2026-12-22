@@ -1,17 +1,31 @@
-// The one place dashboard pages get member data from. Today it reads the synthetic demo
-// content. When sign-in and a database exist, only this file changes; the screens and the
-// pure functions in lib/health stay as they are.
+// The one place dashboard pages get member data from: the synthetic demo content, or the same
+// demo member in the database when MEMBER_DATA_SOURCE says so. Both go through the same
+// calculations below. When sign-in exists, the member id comes from the session instead.
 
 import { demoInsights, type Insight } from '../content/demo/insights';
-import { demoClinicianName, demoMember } from '../content/demo/member';
+import { demoClinicianName, demoMember, demoMemberId } from '../content/demo/member';
 import { demoRecommendations, demoWeeklyFocus } from '../content/demo/recommendations';
 import { demoBiomarkers, demoDraws } from '../content/demo/results';
 import { demoTesting } from '../content/demo/testing';
+import { memberDataSource } from './config';
 import { type AreaId, areaLabel } from './health/areas';
 import { planCategoryLabel, type Recommendation } from './health/plan';
 import { improvedCount, resultSeries, resultsOn, statusCounts } from './health/results';
 import { type Contribution, scoreResults } from './health/scores';
 import type { Direction, Draw, Status } from './health/types';
+import { type HomeRecord, readHome, readMember, type WeeklyFocus } from './member-database';
+
+const usesDatabase = memberDataSource() === 'database';
+
+const demoHome: HomeRecord = {
+  firstName: demoMember.firstName,
+  clinician: demoClinicianName,
+  draws: demoDraws,
+  series: resultSeries(demoBiomarkers, demoDraws),
+  ...demoTesting,
+  recommendations: demoRecommendations,
+  weeklyFocus: demoWeeklyFocus,
+};
 
 export type Member = {
   firstName: string;
@@ -21,7 +35,9 @@ export type Member = {
 };
 
 export async function getMember(): Promise<Member> {
-  const { firstName, lastName, unreadNotifications } = demoMember;
+  const { firstName, lastName, unreadNotifications } = usesDatabase
+    ? await readMember(demoMemberId)
+    : demoMember;
   return {
     firstName,
     fullName: `${firstName} ${lastName}`,
@@ -65,7 +81,7 @@ export type HomeSummary = {
   biomarkers: { total: number; counts: Record<Status, number>; improved: number };
   // where focus will help most first
   areas: AreaSummary[];
-  focus: typeof demoWeeklyFocus & { categoryLabel: string; areaLabels: string[] };
+  focus: WeeklyFocus & { categoryLabel: string; areaLabels: string[] };
   insights: Insight[];
   // by rank
   plan: PlanItem[];
@@ -85,9 +101,10 @@ function toPlanItem(recommendation: Recommendation): PlanItem {
 }
 
 export async function getHomeSummary(): Promise<HomeSummary> {
-  const series = resultSeries(demoBiomarkers, demoDraws);
-  const [previousDraw, latestDraw] = demoDraws.slice(-2);
-  if (!latestDraw) throw new Error('The demo member has no draws.');
+  const home = usesDatabase ? await readHome(demoMemberId) : demoHome;
+  const { draws, series, recommendations, weeklyFocus } = home;
+  const [previousDraw, latestDraw] = draws.slice(-2);
+  if (!latestDraw) throw new Error('The member has no draws.');
 
   const latestResults = resultsOn(series, latestDraw.drawn);
   const current = scoreResults(latestResults);
@@ -110,17 +127,17 @@ export async function getHomeSummary(): Promise<HomeSummary> {
     );
 
   const factors = current.contributions.map(toFactor);
-  const focusRecommendation = demoRecommendations.find(
-    (entry) => entry.id === demoWeeklyFocus.recommendationId,
+  const focusRecommendation = recommendations.find(
+    (entry) => entry.id === weeklyFocus.recommendationId,
   );
   if (!focusRecommendation) throw new Error('The weekly focus points at a missing recommendation.');
 
   return {
-    firstName: demoMember.firstName,
-    clinician: demoClinicianName,
-    draws: [...demoDraws].reverse(),
-    nextDrawDue: demoTesting.nextDrawDue,
-    resultsConsultBooked: demoTesting.resultsConsultBooked,
+    firstName: home.firstName,
+    clinician: home.clinician,
+    draws: [...draws].reverse(),
+    nextDrawDue: home.nextDrawDue,
+    resultsConsultBooked: home.resultsConsultBooked,
     score: {
       value: Math.round(current.score),
       previous: round(previous?.score),
@@ -135,11 +152,11 @@ export async function getHomeSummary(): Promise<HomeSummary> {
     },
     areas,
     focus: {
-      ...demoWeeklyFocus,
+      ...weeklyFocus,
       categoryLabel: planCategoryLabel(focusRecommendation.category),
-      areaLabels: demoWeeklyFocus.areas.map(areaLabel),
+      areaLabels: weeklyFocus.areas.map(areaLabel),
     },
     insights: demoInsights,
-    plan: [...demoRecommendations].sort((a, b) => a.rank - b.rank).map(toPlanItem),
+    plan: [...recommendations].sort((a, b) => a.rank - b.rank).map(toPlanItem),
   };
 }

@@ -25,6 +25,7 @@ Then open http://localhost:3000.
 | `pnpm format` | Biome lint and format, writing fixes |
 | `pnpm typecheck` | TypeScript, no output |
 | `pnpm check:contrast` | WCAG AA contrast report for the colour roles; reports only, never fails |
+| `pnpm check:member-data` | Compares the database member with the demo content; needs the local database and Node 22.18 or later |
 
 In development, http://localhost:3000/styleguide shows every token and UI component. It is off in production builds.
 
@@ -33,6 +34,7 @@ In development, http://localhost:3000/styleguide shows every token and UI compon
 - `apps/web` the Next.js app
 - `design/tokens/tokens.css` every colour, font, radius and border in one file
 - `design/README.md` how to change the design
+- `docs/database.md` the database, and how to show it in the dashboard (optional)
 - `docs/architecture.md` the phased architecture plan
 - `docs/branch-protection.md` how to protect `main`
 - `CLAUDE.md` conventions and workflow

@@ -40,3 +40,14 @@ export const featureFlags = {
   // the dashboard is a public demo with synthetic data until sign-in exists
   demoDashboard: true,
 } as const;
+
+// Where lib/member-data.ts reads the demo member from: "demo" (content/demo) or "database"
+// (needs DATABASE_URL, see .env.example). Unset means demo, which is what the public demo runs on.
+// A function, so the setting is left out of the browser bundle, which shares this file.
+export function memberDataSource(): 'demo' | 'database' {
+  const source = process.env.MEMBER_DATA_SOURCE || 'demo';
+  if (source !== 'demo' && source !== 'database') {
+    throw new Error(`MEMBER_DATA_SOURCE is "${source}". Use "demo" or "database".`);
+  }
+  return source;
+}
