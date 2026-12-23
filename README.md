@@ -13,7 +13,7 @@ pnpm install
 pnpm start
 ```
 
-Then open http://localhost:3000.
+Then open http://localhost:3000. The landing page works as it is; the dashboard needs the local database (see `docs/database.md`).
 
 ## Scripts
 
@@ -33,6 +33,7 @@ In development, http://localhost:3000/styleguide shows every token and UI compon
 - `apps/web` the Next.js app
 - `design/tokens/tokens.css` every colour, font, radius and border in one file
 - `design/README.md` how to change the design
+- `docs/database.md` the database, and how to set it up for the dashboard
 - `docs/architecture.md` the phased architecture plan
 - `docs/branch-protection.md` how to protect `main`
 - `CLAUDE.md` conventions and workflow

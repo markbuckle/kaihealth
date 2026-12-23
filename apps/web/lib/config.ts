@@ -40,3 +40,12 @@ export const featureFlags = {
   // the dashboard is a public demo with synthetic data until sign-in exists
   demoDashboard: true,
 } as const;
+
+// The member the demo dashboard shows, by its id in the database. It comes from the environment
+// (see .env.example), so no member is named in the code. A function, so it stays out of the
+// browser bundle, which shares this file.
+export function demoMemberId(): string {
+  const id = process.env.DEMO_MEMBER_ID;
+  if (!id) throw new Error('DEMO_MEMBER_ID is not set. See apps/web/.env.example.');
+  return id;
+}

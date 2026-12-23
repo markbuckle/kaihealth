@@ -10,7 +10,6 @@
 
 import { zones } from '../../lib/health/status';
 import type { Biomarker, Coding, Draw, Status } from '../../lib/health/types';
-import { demoClinicianName } from './member';
 
 const loinc = (code: string, display: string): Coding => ({
   system: 'http://loinc.org',
@@ -305,7 +304,6 @@ export const demoDraws: Draw[] = [
   },
   {
     drawn: '2026-10-14',
-    reviewed: { date: '2026-10-21', by: demoClinicianName },
     values: {
       apob: 1.02,
       ldl: 3.4,
