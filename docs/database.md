@@ -27,14 +27,14 @@ Phase 0 database for the demo member. Supabase Postgres 17, synthetic data only.
 
 ## How the app reads it
 
-`apps/web/lib/member-data.ts` is the only thing screens read from. It gets the member from `content/demo/` or, through `apps/web/lib/member-database.ts`, from this database, and does the same calculations on both.
+`apps/web/lib/member-data.ts` is the only thing screens read from. It reads the member from this database through `apps/web/lib/member-database.ts` and works out what the screens show. The landing page never reads the database: its preview uses `content/demo/`.
 
-- **Query layer.** postgres.js 3.4 (`postgres`): plain SQL over a direct connection, from the server only. It has no tie to Supabase, so it moves unchanged to a managed Postgres in Canada in Phase 1. Version 4 is a rewrite first released in October 2026; moving to 4.x is a later upgrade.
-- **Role.** The connection string ends in `?role=service_role`, so queries run with that role's grants and not as the tables' owner.
+- **Query layer.** postgres.js 3.4 (`postgres`): plain SQL over a direct or pooled connection, from the server only. It has no tie to Supabase, so it moves unchanged to a managed Postgres in Canada in Phase 1. Version 4 is a rewrite first released in October 2026; moving to 4.x is a later upgrade.
+- **Role.** Every query runs in a transaction that starts with `set local role service_role`, so it gets that role's grants and not the login's, which owns the tables. Set per transaction, it also works through a transaction-mode pooler.
 - **Separation.** One query turns the member id into a subject id (`identity`). The clinical queries are given only the subject id. No query joins the two schemas, and email and province are never selected.
 - **Final reports only.** A draw that is not signed off yet is not read.
 - **Ranges.** Each result's status comes from the reference range stored with it, not from the catalogue.
-- **Failure.** If the database is chosen but cannot be reached, the dashboard shows an error after 5 seconds. It never falls back to the demo content.
+- **Failure.** If the database cannot be reached, the dashboard shows an error after 5 seconds. The landing page is unaffected.
 
 ### Audit rows
 
@@ -46,10 +46,16 @@ Every read of clinical data writes to `audit.events` in the same transaction, so
 
 ## The demo member
 
-`supabase/seed.sql` was generated from `apps/web/content/demo/`, so the database member matches the demo dashboard value for value. It is edited by hand from now on.
+No person is named in the code. The seed loads in three parts:
 
-- Alex Morgan, NL, `is_synthetic = true`, member id `7f3c9a52-4d1e-4b8a-9c61-2e5f0a7b8d14` (`demoMemberId` in `content/demo/member.ts`). No sign-in account is linked yet.
-- Clinician Jordan Lee, NP.
+1. `supabase/seed.sql`: the biomarker catalogue and consent policies.
+2. `supabase/seed.people.local.sql`: the clinician, and the member with their name, email, subject id, notifications and consent. Git ignores it; copy `seed.people.example.sql` to create it.
+3. `supabase/seed.record.sql`: the member's clinical record, keyed by the subject and clinician ids only, so on its own it points at no one.
+
+The committed parts were generated from `apps/web/content/demo/` and are edited by hand from now on.
+
+- One invented member in NL, `is_synthetic = true`. The app finds it by `DEMO_MEMBER_ID`. No sign-in account is linked yet.
+- One invented clinician, an NP.
 - Two draws (April 2026, month only, and 14 October 2026, reviewed 21 October), 21 results each, and the clinician's note on the October ApoB result.
 - The action plan, this week's focus (week of 14 December 2026), the next draw due April 2027, two unread notifications.
 - Consent: care granted. ML research and marketing never granted. Policy wording is a placeholder.
@@ -66,22 +72,37 @@ pnpm dlx supabase stop
 
 Studio opens at http://127.0.0.1:54323. The demo member is in Table Editor under the `identity` schema.
 
-### Showing it in the dashboard
+### Setting it up for the dashboard
 
-Without `apps/web/.env.local` the app runs on the demo content and needs no database. To read the database instead:
+The dashboard needs the database; the landing page does not. Before the first `db reset`:
 
-1. Copy `apps/web/.env.example` to `apps/web/.env.local`.
-2. Set `DATABASE_URL` to the database URL from `pnpm dlx supabase status`, and keep `?role=service_role` at the end.
-3. Restart `pnpm start`.
+1. Copy `supabase/seed.people.example.sql` to `supabase/seed.people.local.sql` and replace the placeholder names, email and member id with invented ones. Keep the clinician and subject ids: `seed.record.sql` points at them. Without this file the reset stops with a foreign key error.
+2. Copy `apps/web/.env.example` to `apps/web/.env.local`.
+3. Set `DATABASE_URL` to the database URL from `pnpm dlx supabase status`, and `DEMO_MEMBER_ID` to the member id from step 1.
+4. Run `pnpm dlx supabase db reset`, then restart `pnpm start`.
 
-| Setting | Values |
+| Setting | What it holds |
 |---|---|
-| `MEMBER_DATA_SOURCE` | `demo` (default) or `database`. Anything else is an error. |
-| `DATABASE_URL` | Only read when the source is `database`. Never committed. |
+| `DATABASE_URL` | Where the database is, with its password. Never committed. |
+| `DEMO_MEMBER_ID` | The member the demo dashboard shows. |
 
-The public demo on Vercel sets neither.
+If either is missing, `/dashboard` shows an error that names it.
 
-`pnpm check:member-data` runs `getMember()` and `getHomeSummary()` on both sources and fails if anything differs. Run it after changing the seed, the queries or `content/demo/`. It needs the local database and Node 22.18 or later, and it is not part of CI.
+## The hosted demo
+
+The public demo on Vercel reads a hosted Supabase project. Setting it up needs your Supabase and Vercel accounts:
+
+1. Create a Supabase project in the Canada (Central) region, `ca-central-1`. Under Settings, API, keep the exposed schemas to `public` only.
+2. Link it and load the schema and seed, including your `seed.people.local.sql`:
+   ```
+   pnpm dlx supabase login
+   pnpm dlx supabase link --project-ref <project ref>
+   pnpm dlx supabase db push --remote --include-seed
+   ```
+3. In Vercel, add `DATABASE_URL` and `DEMO_MEMBER_ID` under Settings, Environment Variables, for Production and Preview. Use the transaction pooler connection string (port 6543) from the project's Connect panel: Vercel functions have no IPv6, which the direct connection needs.
+4. Redeploy.
+
+Free Supabase projects pause after a week without use. While paused, `/dashboard` shows an error until the project is restored in the Supabase dashboard.
 
 ### Local services
 
@@ -104,6 +125,5 @@ The public demo on Vercel sets neither.
 - **Sign-in.** `identity.members.auth_user_id` links a member to a Supabase Auth user when that arrives. Until then the dashboard always shows the demo member.
 - **New members with no data.** Home throws a clear error when a member has no clinician, no next draw or no weekly focus. The sign-in PR must handle a new member who has none of these yet.
 - **Results in clinician review.** Only `final` reports are read, so a draw waiting for sign-off does not show at all. An "in clinician review" state needs the `preliminary` reports to be read too.
-- **A hosted database.** The database runs locally only. The public demo stays on the demo content.
 - **postgres.js 4.x.** A later upgrade, once the rewrite has settled.
 - **Billing.** No membership table until Stripe test mode is wired in.

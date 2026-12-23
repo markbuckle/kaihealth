@@ -1,4 +1,5 @@
 // Reads the member from Postgres for lib/member-data.ts, the only file that imports this one.
+// Plain SQL over a direct or pooled connection, so any Postgres host works.
 //
 // Identity and clinical data are read in separate queries. The identity query turns a member id
 // into a subject id, and that id is all the clinical queries are given. Statuses and scores are
@@ -30,7 +31,7 @@ export type WeeklyFocus = {
   areas: AreaId[];
 };
 
-// what Home is worked out from, whichever source it comes from
+// what Home is worked out from
 export type HomeRecord = {
   firstName: string;
   clinician: string;
@@ -51,22 +52,39 @@ async function database(): Promise<postgres.Sql> {
   await connection();
   if (!client) {
     const url = process.env.DATABASE_URL;
-    if (!url) throw new Error('MEMBER_DATA_SOURCE is "database" but DATABASE_URL is not set.');
-    // seconds; idle connections close so dev server reloads do not pile them up
-    client = postgres(url, { connect_timeout: 5, idle_timeout: 20 });
+    if (!url) throw new Error('DATABASE_URL is not set. See apps/web/.env.example.');
+    client = postgres(url, {
+      // seconds; idle connections close so dev server reloads and idle functions let them go
+      connect_timeout: 5,
+      idle_timeout: 20,
+      // a transaction-mode pooler, which serverless hosts need, cannot keep prepared statements
+      prepare: false,
+    });
   }
   return client;
 }
 
+// Every query runs in a transaction as service_role, so it gets that role's limited grants and
+// not the login's, which owns the tables. Set per transaction, it also works through a pooler.
+function asServiceRole<T>(sql: postgres.Sql, read: (tx: postgres.TransactionSql) => Promise<T>) {
+  return sql.begin('isolation level repeatable read', async (tx) => {
+    await tx`set local role service_role`;
+    return read(tx);
+  });
+}
+
 export async function readMember(memberId: string): Promise<MemberRecord> {
   const sql = await database();
-  const [member] = await sql<{ first_name: string; last_name: string; unread: number }[]>`
-    select m.first_name, m.last_name,
-      (select count(*)::int from identity.notifications n
-        where n.member_id = m.id and n.read_at is null) as unread
-    from identity.members m
-    where m.id = ${memberId}
-  `;
+  const [member] = await asServiceRole(
+    sql,
+    (tx) => tx<{ first_name: string; last_name: string; unread: number }[]>`
+      select m.first_name, m.last_name,
+        (select count(*)::int from identity.notifications n
+          where n.member_id = m.id and n.read_at is null) as unread
+      from identity.members m
+      where m.id = ${memberId}
+    `,
+  );
   if (!member) throw new Error('No member has the configured id.');
   return {
     firstName: member.first_name,
@@ -77,9 +95,12 @@ export async function readMember(memberId: string): Promise<MemberRecord> {
 
 export async function readHome(memberId: string): Promise<HomeRecord> {
   const sql = await database();
-  const [member] = await sql<{ first_name: string; subject_id: string }[]>`
-    select first_name, subject_id from identity.members where id = ${memberId}
-  `;
+  const [member] = await asServiceRole(
+    sql,
+    (tx) => tx<{ first_name: string; subject_id: string }[]>`
+      select first_name, subject_id from identity.members where id = ${memberId}
+    `,
+  );
   if (!member) throw new Error('No member has the configured id.');
   return { firstName: member.first_name, ...(await readCare(sql, member.subject_id)) };
 }
@@ -87,9 +108,10 @@ export async function readHome(memberId: string): Promise<HomeRecord> {
 // the FHIR resource types readCare reads, one audit row each
 const careResources = ['CareTeam', 'DiagnosticReport', 'Observation', 'CarePlan', 'Appointment'];
 
-// The audit rows share a transaction with the reads, so nothing is returned unless they are saved.
+// A transaction of its own, apart from the identity read. The audit rows share it with the
+// clinical reads, so nothing is returned unless they are saved.
 function readCare(sql: postgres.Sql, subjectId: string): Promise<Omit<HomeRecord, 'firstName'>> {
-  return sql.begin('isolation level repeatable read', async (tx) => {
+  return asServiceRole(sql, async (tx) => {
     await auditReads(tx, subjectId, careResources);
     const [clinician, results, plan, appointments] = await Promise.all([
       readClinician(tx, subjectId),
@@ -296,7 +318,8 @@ async function readAppointments(
   };
 }
 
-// "Jordan Lee, NP", for a query that joins clinical.practitioners as p
+// the display name and credential, such as "<name>, NP", for a query that joins
+// clinical.practitioners as p
 function practitionerLabel(tx: postgres.TransactionSql) {
   return tx`p.display_name || ', ' || p.credential`;
 }

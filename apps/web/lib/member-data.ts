@@ -1,31 +1,15 @@
-// The one place dashboard pages get member data from: the synthetic demo content, or the same
-// demo member in the database when MEMBER_DATA_SOURCE says so. Both go through the same
-// calculations below. When sign-in exists, the member id comes from the session instead.
+// The one place dashboard pages get member data from. It reads the demo member from the
+// database and works out what the screens show. When sign-in exists, the member id comes from
+// the session instead of DEMO_MEMBER_ID.
 
 import { demoInsights, type Insight } from '../content/demo/insights';
-import { demoClinicianName, demoMember, demoMemberId } from '../content/demo/member';
-import { demoRecommendations, demoWeeklyFocus } from '../content/demo/recommendations';
-import { demoBiomarkers, demoDraws } from '../content/demo/results';
-import { demoTesting } from '../content/demo/testing';
-import { memberDataSource } from './config';
+import { demoMemberId } from './config';
 import { type AreaId, areaLabel } from './health/areas';
 import { planCategoryLabel, type Recommendation } from './health/plan';
-import { improvedCount, resultSeries, resultsOn, statusCounts } from './health/results';
+import { improvedCount, resultsOn, statusCounts } from './health/results';
 import { type Contribution, scoreResults } from './health/scores';
 import type { Direction, Draw, Status } from './health/types';
-import { type HomeRecord, readHome, readMember, type WeeklyFocus } from './member-database';
-
-const usesDatabase = memberDataSource() === 'database';
-
-const demoHome: HomeRecord = {
-  firstName: demoMember.firstName,
-  clinician: demoClinicianName,
-  draws: demoDraws,
-  series: resultSeries(demoBiomarkers, demoDraws),
-  ...demoTesting,
-  recommendations: demoRecommendations,
-  weeklyFocus: demoWeeklyFocus,
-};
+import { readHome, readMember, type WeeklyFocus } from './member-database';
 
 export type Member = {
   firstName: string;
@@ -35,9 +19,7 @@ export type Member = {
 };
 
 export async function getMember(): Promise<Member> {
-  const { firstName, lastName, unreadNotifications } = usesDatabase
-    ? await readMember(demoMemberId)
-    : demoMember;
+  const { firstName, lastName, unreadNotifications } = await readMember(demoMemberId());
   return {
     firstName,
     fullName: `${firstName} ${lastName}`,
@@ -101,7 +83,7 @@ function toPlanItem(recommendation: Recommendation): PlanItem {
 }
 
 export async function getHomeSummary(): Promise<HomeSummary> {
-  const home = usesDatabase ? await readHome(demoMemberId) : demoHome;
+  const home = await readHome(demoMemberId());
   const { draws, series, recommendations, weeklyFocus } = home;
   const [previousDraw, latestDraw] = draws.slice(-2);
   if (!latestDraw) throw new Error('The member has no draws.');

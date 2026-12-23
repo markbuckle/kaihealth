@@ -41,13 +41,11 @@ export const featureFlags = {
   demoDashboard: true,
 } as const;
 
-// Where lib/member-data.ts reads the demo member from: "demo" (content/demo) or "database"
-// (needs DATABASE_URL, see .env.example). Unset means demo, which is what the public demo runs on.
-// A function, so the setting is left out of the browser bundle, which shares this file.
-export function memberDataSource(): 'demo' | 'database' {
-  const source = process.env.MEMBER_DATA_SOURCE || 'demo';
-  if (source !== 'demo' && source !== 'database') {
-    throw new Error(`MEMBER_DATA_SOURCE is "${source}". Use "demo" or "database".`);
-  }
-  return source;
+// The member the demo dashboard shows, by its id in the database. It comes from the environment
+// (see .env.example), so no member is named in the code. A function, so it stays out of the
+// browser bundle, which shares this file.
+export function demoMemberId(): string {
+  const id = process.env.DEMO_MEMBER_ID;
+  if (!id) throw new Error('DEMO_MEMBER_ID is not set. See apps/web/.env.example.');
+  return id;
 }
