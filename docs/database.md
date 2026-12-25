@@ -7,7 +7,7 @@ Phase 0 database for the demo member. Supabase Postgres 17, synthetic data only.
 | Schema | Holds | Rules |
 |---|---|---|
 | `identity` | `members` (name, email, province, the subject id, an optional `auth_user_id`) and `notifications` | No health data. Notifications store a kind, never a result. |
-| `clinical` | `subjects`, `practitioners`, the `biomarkers` catalogue and its `reference_zones`, `diagnostic_reports` (one per draw), `observations` (one per result), `clinician_notes`, `recommendations`, `weekly_focus`, `appointments` | No names or contact details. Everything is keyed by `subject_id`, a random id that only `identity.members` maps to a person. |
+| `clinical` | `subjects`, `practitioners`, the `biomarkers` catalogue and its `reference_zones`, `diagnostic_reports` (one per draw), `observations` (one per result), `clinician_notes`, `recommendations`, `weekly_focus`, `appointments` | No member names or contact details. The one name is a practitioner's `display_name`, shown to the member as their clinician. Everything is keyed by `subject_id`, a random id that only `identity.members` maps to a person. |
 | `consent` | `policies` (purpose and version) and `events`, plus the `current_decisions` view | `events` is append-only. A change of mind is a new row. |
 | `audit` | `events`: who read or changed which resource, for which subject and purpose | Append-only and without foreign keys, so it can move to its own account in Phase 1. |
 

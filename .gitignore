@@ -13,6 +13,8 @@ dist
 # Supabase CLI local state
 supabase/.temp/
 supabase/.branches/
+# queries saved from Supabase Studio
+supabase/snippets/
 # the demo clinician and member (supabase/seed.people.example.sql)
 supabase/*.local.sql
 
