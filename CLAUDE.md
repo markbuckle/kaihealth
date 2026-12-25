@@ -110,13 +110,20 @@ packages/ and Turborepo come only when a second app needs shared code. Ask befor
 - `pnpm check:contrast` reports WCAG AA contrast for role pairs in light, dark and dashboard dark. It never fails the build and is not part of CI.
 - Imports inside `apps/web` are relative. There is no path alias, because the root `tsc` run would not see one.
 
+### Reviews
+
+- `/verify` before handing over any change. It runs the checks above, reviews the diff against this file, and calls the `privacy-reviewer` agent (`.claude/agents/`) and the `migration-review` skill when member data or migrations change.
+- `/security-review` on the branch before opening a pull request that touches `lib/`, `supabase/` or a route handler.
+- `claude-security` for a full scan of the repo before a phase ends or a new outside service is added. Its findings are reported, never applied without asking.
+- `.claude/settings.json` denies reading `.env` files and `*.local.sql`, and the hooks below enforce the same in the shell. Never work around them.
+
 ## Branch workflow
 
 - Never commit or push to `main`. Every change goes through a branch (`feat/`, `fix/`, `chore/`) and a pull request.
 - Merge commits only. Every commit message is a conventional commit.
 - Claude never runs `git commit` or `git push` and never opens or merges a pull request. Claude leaves changes in the working tree and provides the commit message plus the pull request title and body.
 - No Claude attribution or co-author lines.
-- Hooks in `.claude/hooks/` block commits on `main`, block em dashes and format files on save. They need `jq`.
+- Hooks in `.claude/hooks/` block commits on `main`, block em dashes, block shell commands that name private files, block database credentials, database `NEXT_PUBLIC_` variables and unlabelled demo files, and format files on save. They need `jq`.
 - CI is `.github/workflows/ci.yml`, job name `checks`. The ruleset is in `.github/rulesets/protect-main.json` and `docs/branch-protection.md` explains how to apply it.
 
 ### Pull request format
