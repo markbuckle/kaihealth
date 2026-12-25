@@ -47,5 +47,9 @@ export const featureFlags = {
 export function demoMemberId(): string {
   const id = process.env.DEMO_MEMBER_ID;
   if (!id) throw new Error('DEMO_MEMBER_ID is not set. See apps/web/.env.example.');
+  // checked here so a bad value never reaches Postgres, whose error would repeat it in logs
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    throw new Error('DEMO_MEMBER_ID is not a valid id. See apps/web/.env.example.');
+  }
   return id;
 }
