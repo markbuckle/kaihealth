@@ -14,4 +14,5 @@ Review the uncommitted and branch changes (`git diff main...HEAD` plus the worki
    - Code: no `any`, no `as` cast to silence a type error, no non-null assertion, no new dependency, relative imports, kebab-case files, no dead code or speculative abstraction.
    - Prose: no em dashes or double hyphens in comments, copy or docs.
    - Files that must stay untouched: `design/wireframe/`, the `original` look on the landing page, and the git-ignored `seed.people.local.sql`.
-3. Report what you ran and what it showed. List findings most serious first, each with `file:line`, what is wrong and the smallest fix. If nothing is wrong, say so plainly.
+3. If the diff touches `apps/web/lib/member-*.ts`, `supabase/` or `apps/web/content/demo/`, run the `privacy-reviewer` agent on those files and include its findings.
+4. Report what you ran and what it showed. List findings most serious first, each with `file:line`, what is wrong and the smallest fix. If nothing is wrong, say so plainly.
