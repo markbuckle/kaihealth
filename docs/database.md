@@ -66,7 +66,7 @@ Needs Docker Desktop.
 
 ```
 pnpm dlx supabase start      # first run downloads the images
-pnpm dlx supabase db reset   # applies migrations/ then seed.sql
+pnpm dlx supabase db reset   # applies migrations/ then the three seed files
 pnpm dlx supabase stop
 ```
 

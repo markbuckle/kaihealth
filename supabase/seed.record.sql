@@ -72,6 +72,6 @@ select 'b2e84f17-6a3d-4c92-8f05-9d1c7e4a3b60', r.id, '2026-12-14', 'Add two stre
 from clinical.recommendations r
 where r.subject_id = 'b2e84f17-6a3d-4c92-8f05-9d1c7e4a3b60' and r.slug = 'strength-training';
 
--- The next draw is due in a month, not booked yet. No results consult is booked.
+-- The next draw is due in April 2027, known to the month only, and not booked yet. No results consult is booked.
 insert into clinical.appointments (subject_id, kind, status, scheduled_date, scheduled_precision)
 values ('b2e84f17-6a3d-4c92-8f05-9d1c7e4a3b60', 'blood-draw', 'due', '2027-04-01', 'month');

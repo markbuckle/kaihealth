@@ -56,7 +56,7 @@ docs/                        architecture.md, branch-protection.md, database.md
 - Every read of clinical data writes its `audit.events` rows in the same transaction. A new resource type read means a new audit row (`docs/database.md`).
 - Results are shaped like FHIR Observations (`lib/health/types.ts`). Statuses are derived from a value and its reference range by `interpret()`, never typed by hand. Scores come from the demo formula in `lib/health/scores.ts`, which is not a clinical one.
 - Authentication will be one check in the dashboard layout. Nothing may assume a signed-out visitor.
-- The database holds the demo member's results (`supabase/seed.sql`). Statuses and scores are never stored in it; the app derives them with `lib/health/`. The landing page's preview keeps its own copy in `content/demo/results.ts`.
+- The database holds the demo member's results (`supabase/seed.record.sql`). Statuses and scores are never stored in it; the app derives them with `lib/health/`. The landing page's preview keeps its own copy in `content/demo/results.ts`.
 - Every dashboard destination is in `content/dashboard-nav.ts` with a `ready` flag. A page that is not ready renders disabled with a "Soon" label (`later` pages say "Coming later"), never as a link, so nothing leads to a 404. Shipping a screen means adding its route and flipping its flag.
 
 ### Reserved for later (do not create until needed: no folders, no .gitkeep)
