@@ -126,9 +126,9 @@ packages/ and Turborepo come only when a second app needs shared code. Ask befor
 
 ## Privacy guardrails
 
-- Collect no personal or health information. No analytics, tracking pixels or third-party scripts. The only stored value is the dashboard theme cookie.
+- Collect no health information and nothing that names a visitor. The only analytics is Sitelines, the self-hosted, cookieless visit counter loaded in `app/layout.tsx`. No other analytics, tracking pixels or third-party scripts. The only value stored in the browser is the dashboard theme cookie.
 - Calls to action go to `/coming-soon`. Any waitlist form is rendered disabled, with a note that it is a demo.
 - Sample results must be obviously synthetic and labelled as such in `content/`. Every file in `content/demo/` starts with `// SYNTHETIC DEMO DATA`.
-- The footer carries a visible line saying this is a concept project, not a real testing service, and that no real data is collected. On dashboard pages the demo banner carries it instead.
+- The footer carries a visible line saying this is a concept project, not a real testing service, that no health data is collected, and that visits are counted without cookies. On dashboard pages the demo banner carries it instead.
 - The dashboard is a demo with no sign-in, marked `noindex`. Buttons that would act in a real product are disabled with a short demo note.
 - Add no medical claims that are not already in the product copy. Keep placeholders as clearly marked placeholders. Do not invent content.

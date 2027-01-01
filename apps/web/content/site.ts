@@ -48,5 +48,6 @@ export const footer = {
     },
   ],
   copyright: `© 2026 ${siteConfig.name}`,
-  disclaimer: 'Concept project. Not a real testing service. No real data is collected.',
+  disclaimer:
+    'Concept project. Not a real testing service. No health data is collected. Visits are counted without cookies.',
 } as const;

@@ -37,6 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         {children}
+        <script defer src="https://sitelines.markbuckle92.workers.dev/s/kaihealth.js" />
       </body>
     </html>
   );
